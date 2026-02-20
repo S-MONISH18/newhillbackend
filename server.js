@@ -16,18 +16,21 @@ const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:8080",
   "http://127.0.0.1:8080",
+  "https://localhost",
+  "capacitor://localhost",
+  "http://localhost",
   "https://hillsmartfarming.vercel.app",
   "https://viswaacproject-elcmaxilw-viswaacsenars-projects.vercel.app"
 ];
 
 app.use((req, res, next) => {
   const origin = req.headers.origin;
-  
+
   // Allow requests from allowed origins or if no origin (server-to-server)
   if (!origin || allowedOrigins.includes(origin)) {
     res.header("Access-Control-Allow-Origin", origin || "*");
   }
-  
+
   res.header(
     "Access-Control-Allow-Methods",
     "GET, POST, PUT, DELETE, OPTIONS, PATCH"
@@ -121,7 +124,7 @@ Give structured farming advice.
       status: error.response?.status,
       data: error.response?.data,
     });
-    
+
     // Provide more specific error messages
     let reply = "⚠️ AI Service Error";
     if (error.response?.status === 401) {
@@ -131,7 +134,7 @@ Give structured farming advice.
     } else if (error.message?.includes("timeout")) {
       reply = "❌ Request timeout. Please try again.";
     }
-    
+
     res.status(500).json({ reply });
   }
 });
